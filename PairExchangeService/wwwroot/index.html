@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frog Chess</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app">
+    <section id="lobby" class="lobby panel">
+      <div class="brand">
+        <p class="eyebrow">Frog Chess</p>
+        <h1>Партия для двух игроков</h1>
+      </div>
+
+      <form id="lobbyForm" class="lobby-form">
+        <label>
+          Имя
+          <input id="playerName" maxlength="24" placeholder="Например, Masha" autocomplete="nickname" required>
+        </label>
+        <label>
+          Game ID
+          <input id="gameId" placeholder="Пусто = создать новую игру">
+        </label>
+        <div class="lobby-actions">
+          <button id="createGame" type="button">Создать игру</button>
+          <button id="joinGame" class="secondary" type="submit">Войти по Game ID</button>
+        </div>
+        <div id="lobbyError" class="error" role="alert"></div>
+      </form>
+    </section>
+
+    <section id="table" class="table hidden">
+      <aside class="panel sidebar">
+        <div class="sidebar-head">
+          <div>
+            <p class="eyebrow">Партия</p>
+            <h2 id="gameStateTitle">Лобби</h2>
+          </div>
+          <button id="leaveSession" class="secondary" type="button">Выйти</button>
+        </div>
+
+        <div id="inviteBox" class="invite hidden">
+          <label>
+            Ссылка для друга
+            <input id="inviteLink" readonly>
+          </label>
+          <div class="invite-actions">
+            <button id="copyInvite" type="button">Копировать</button>
+            <button id="copyGameId" class="secondary" type="button">Game ID</button>
+          </div>
+          <p id="shareWarning" class="warning hidden"></p>
+        </div>
+
+        <dl class="facts">
+          <div>
+            <dt>Вы</dt>
+            <dd id="meText">-</dd>
+          </div>
+          <div>
+            <dt>Game ID</dt>
+            <dd id="gameIdText">-</dd>
+          </div>
+          <div>
+            <dt>Соединение</dt>
+            <dd id="connectionText">-</dd>
+          </div>
+        </dl>
+
+        <div id="players" class="players"></div>
+        <div id="events" class="events"></div>
+      </aside>
+
+      <section class="panel board-panel">
+        <div class="board-head">
+          <div>
+            <h2 id="turnTitle">Ожидание партии</h2>
+            <p id="hint" class="muted">-</p>
+          </div>
+          <div class="commands">
+            <button id="sendJump" type="button" disabled>Сделать прыжок</button>
+            <button id="clearPath" class="secondary" type="button" disabled>Сбросить</button>
+            <button id="passTurn" class="secondary" type="button" disabled>Пас</button>
+          </div>
+        </div>
+
+        <div id="board" class="board" aria-label="Frog Chess board"></div>
+        <div class="selection-line">
+          <span id="modePill" class="pill">Лобби</span>
+          <span id="pathText" class="path-text"></span>
+        </div>
+        <div id="error" class="error" role="alert"></div>
+      </section>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
